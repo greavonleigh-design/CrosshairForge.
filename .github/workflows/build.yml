@@ -21,6 +21,11 @@ jobs:
 
     steps:
       - name: Checkout
+            - name: Unzip project
+        run: |
+          if ! find . -name "settings.gradle*" -not -path "./.git/*" | grep -q .; then
+            unzip -q -o "$(find . -maxdepth 2 -name '*.zip' | head -n 1)" -d _project
+          fi
         uses: actions/checkout@v4
 
       - name: Locate Gradle project
